@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Parked preview: not linked from craz.com and kept out of search engines until the brand has a home. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Snowed-In Sips · Holiday Menu No. 1</title>
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <style>
+    :root {
+      --night: #14233b;
+      --night-2: #1c3152;
+      --cream: #fff8ee;
+      --ink: #3a2a20;
+      --muted: #7a6a5c;
+      --red: #c0392b;
+      --green: #2e7d4f;
+      --gold: #d9a441;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.08) 0 2px, transparent 3px) 0 0 / 60px 60px,
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,0.06) 0 1.5px, transparent 2.5px) 0 0 / 45px 45px,
+        linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .display { font-family: "Grandstander", cursive; font-weight: 600; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+    /* Header */
+    header { text-align: center; color: var(--cream); padding: 1.5rem 0 1rem; }
+    .eyebrow { letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.75rem; color: var(--gold); margin: 0; }
+    header h1 { font-size: 2.6rem; margin: 0.25rem 0 0.4rem; line-height: 1.05; }
+    header h1 .flake { color: #bfe3ff; }
+    .story { font-size: 1.05rem; line-height: 1.55; color: #e8dccb; margin: 0.75rem auto 0; max-width: 32rem; }
+    .how { display: inline-block; margin-top: 1rem; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.35);
+      border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; color: var(--cream); }
+
+    /* Jump nav */
+    .jump { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.75rem 0 1rem; scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .jump a { flex: 0 0 auto; text-decoration: none; color: var(--cream); background: rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.9rem; white-space: nowrap; }
+
+    /* Drink cards */
+    .drink { background: var(--cream); border-radius: 22px; box-shadow: var(--card-shadow); margin: 1.25rem 0; overflow: hidden; scroll-margin-top: 1rem; }
+    .art { background: linear-gradient(160deg, #cfe6fb 0%, #eef6ff 70%); display: flex; justify-content: center; padding: 0.75rem 0 0; position: relative; }
+    .whip { filter: drop-shadow(0 1.5px 2px rgba(20,35,59,0.28)); }
+    .art svg { width: 190px; height: 190px; display: block; }
+    .num { position: absolute; top: 0.75rem; left: 0.9rem; font-family: "Grandstander", cursive; font-size: 1.1rem;
+      color: var(--night); background: #fff; border-radius: 999px; width: 2rem; height: 2rem; display: grid; place-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .body { padding: 1rem 1.25rem 1.25rem; }
+    .drink h2 { margin: 0; font-size: 1.6rem; color: var(--night); line-height: 1.15; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0.7rem; padding: 0; list-style: none; }
+    .tags li { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; border-radius: 999px; padding: 0.2rem 0.6rem; background: #f1e6d6; color: var(--ink); }
+    .tags .hot { background: #fde2dc; color: #a0301f; }
+    .tags .cold { background: #dcefff; color: #1f5a8a; }
+    .tags .kids { background: #def3e4; color: #1f6b3e; }
+    .tags .adult { background: #2b2b2b; color: #ffd36b; }
+    .pitch { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+
+    details { margin-top: 1rem; border-top: 1px dashed #e2d3bf; padding-top: 0.75rem; }
+    summary { cursor: pointer; font-weight: 700; color: var(--red); list-style: none; display: flex; align-items: center; gap: 0.4rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "＋"; font-weight: 700; }
+    details[open] summary::before { content: "－"; }
+    h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; color: var(--green); }
+    .ing { list-style: none; padding: 0; margin: 0; }
+    .ing li { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid #f0e4d4; line-height: 1.4; }
+    .ing li:last-child { border-bottom: none; }
+    .amt { font-weight: 700; color: var(--ink); }
+    .ing small { color: var(--muted); display: block; }
+    ol.steps { padding-left: 1.2rem; margin: 0; line-height: 1.55; }
+    ol.steps li { margin: 0.3rem 0; }
+    .tip { background: #fff1cf; border-radius: 12px; padding: 0.6rem 0.8rem; margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.45; }
+    .tip b { color: #8a5a00; }
+    .spikes { list-style: none; padding: 0; margin: 0; }
+    .spikes li { padding: 0.5rem 0; border-bottom: 1px solid #f0e4d4; line-height: 1.4; }
+    .spikes li:last-child { border-bottom: none; }
+
+    /* Shopping list */
+    .shop { background: var(--cream); border-radius: 22px; box-shadow: var(--card-shadow); padding: 1.25rem; margin-top: 2rem; }
+    .shop h2 { margin: 0 0 0.25rem; color: var(--night); font-size: 1.6rem; }
+    .shop > p { margin: 0 0 0.5rem; color: var(--muted); line-height: 1.5; }
+    .shop h3 { margin-top: 1.1rem; }
+    .check { list-style: none; padding: 0; margin: 0; }
+    .check li { padding: 0.3rem 0; }
+    .check label { display: flex; gap: 0.6rem; align-items: flex-start; line-height: 1.4; cursor: pointer; }
+    .check input { width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; accent-color: var(--green); flex-shrink: 0; }
+    .check input:checked + span { text-decoration: line-through; color: var(--muted); }
+    .check small { color: var(--muted); }
+
+    footer { text-align: center; color: #9fb0c8; font-size: 0.85rem; margin-top: 2rem; line-height: 1.6; }
+    footer a { color: #cfe0f5; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Holiday Menu · No. 1</p>
+    <h1><span class="flake">❄</span> Snowed-In Sips <span class="flake">❄</span></h1>
+    <p class="story">
+      The house is full, it's cold outside, and somebody just asked, "What've you got?"
+      Here's the answer: five easy drinks, one for everybody in the room. They're all made
+      from stuff you can grab at the grocery store, no barista skills needed.
+    </p>
+    <div class="how">☕ Pick one and tell the person holding the whipped cream.</div>
+  </header>
+
+  <nav class="jump" aria-label="Drinks">
+    <a href="#caramel-snowdrift">Caramel Snowdrift</a>
+    <a href="#cookies-for-santa">Cookies-for-Santa</a>
+    <a href="#candy-cane-lane">Candy Cane Lane</a>
+    <a href="#rudolph-float">Rudolph's Float</a>
+    <a href="#fireside-cocoa">Fireside Cocoa 21+</a>
+    <a href="#shopping-list">🛒 Shopping List</a>
+  </nav>
+
+  <!-- 1. Caramel Snowdrift Cocoa -->
+  <article class="drink" id="caramel-snowdrift">
+    <div class="art">
+      <span class="num">1</span>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Red mug of hot cocoa with whipped cream, caramel drizzle and sprinkles">
+        <ellipse cx="100" cy="182" rx="62" ry="8" fill="#000" opacity="0.08"/>
+        <path d="M140 105 h10 a22 22 0 0 1 0 44 h-10" fill="none" stroke="#a5281c" stroke-width="10"/>
+        <rect x="48" y="92" width="96" height="88" rx="14" fill="#c0392b"/>
+        <rect x="48" y="150" width="96" height="10" fill="#fff" opacity="0.85"/>
+        <circle cx="60" cy="155" r="2" fill="#2e7d4f"/><circle cx="80" cy="155" r="2" fill="#2e7d4f"/><circle cx="100" cy="155" r="2" fill="#2e7d4f"/><circle cx="120" cy="155" r="2" fill="#2e7d4f"/><circle cx="138" cy="155" r="2" fill="#2e7d4f"/>
+        <g fill="#fff" class="whip">
+          <circle cx="62" cy="88" r="16"/><circle cx="84" cy="80" r="20"/><circle cx="110" cy="80" r="20"/><circle cx="132" cy="88" r="16"/>
+          <circle cx="97" cy="62" r="17"/><circle cx="100" cy="46" r="10"/>
+        </g>
+        <path d="M60 86 q10 10 20 0 t20 0 t20 0 t18 2 M78 70 q10 8 20 -2 t22 2 M92 54 q6 6 14 0" fill="none" stroke="#d48a1e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70 92 v14 M118 92 v10" stroke="#d48a1e" stroke-width="4" stroke-linecap="round"/>
+        <g stroke-width="3" stroke-linecap="round">
+          <path d="M72 76 l4 -2" stroke="#2e7d4f"/><path d="M118 70 l3 3" stroke="#c0392b"/><path d="M90 66 l4 1" stroke="#2e7d4f"/>
+          <path d="M108 52 l3 -3" stroke="#c0392b"/><path d="M128 82 l4 0" stroke="#2e7d4f"/><path d="M84 88 l2 3" stroke="#c0392b"/>
+          <path d="M100 40 l2 -3" stroke="#d9a441"/><path d="M62 82 l3 -2" stroke="#d9a441"/>
+        </g>
+      </svg>
+    </div>
+    <div class="body">
+      <h2>Caramel Snowdrift Cocoa</h2>
+      <ul class="tags"><li class="hot">HOT</li><li class="kids">KID-FRIENDLY</li><li>NO COFFEE</li></ul>
+      <p class="pitch">Rich hot chocolate with a swirl of salted caramel, buried under a snowdrift of whipped cream, a caramel drizzle, and holiday sprinkles.</p>
+      <details>
+        <summary>Recipe &amp; ingredients</summary>
+        <h3>Ingredients <small style="color:var(--muted);font-weight:400">(one 12 oz mug)</small></h3>
+        <ul class="ing">
+          <li><span class="amt">1 cup</span><span>Whole milk</span></li>
+          <li><span class="amt">2 heaping Tbsp</span><span>Ghirardelli Double Chocolate Hot Cocoa Mix<small>or 1 packet Swiss Miss</small></span></li>
+          <li><span class="amt">1 Tbsp</span><span>Torani Salted Caramel Syrup<small>or Torani Caramel</small></span></li>
+          <li><span class="amt">Big swirl</span><span>Reddi-wip Original whipped cream</span></li>
+          <li><span class="amt">Drizzle</span><span>Smucker's Caramel Topping</span></li>
+          <li><span class="amt">Pinch</span><span>Red &amp; green holiday sprinkles</span></li>
+        </ul>
+        <h3>Make it</h3>
+        <ol class="steps">
+          <li>Heat the milk until it steams, about 90 seconds in the microwave. Don't let it boil.</li>
+          <li>Whisk in the cocoa mix and caramel syrup.</li>
+          <li>Top with whipped cream, drizzle with caramel, and add sprinkles.</li>
+        </ol>
+      </details>
+    </div>
+  </article>
+
+  <!-- 2. Cookies-for-Santa Frappé -->
+  <article class="drink" id="cookies-for-santa">
+    <div class="art">
+      <span class="num">2</span>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Tall iced coffee frappe with whipped cream, cookie crumbs and a striped straw">
+        <ellipse cx="100" cy="186" rx="40" ry="6" fill="#000" opacity="0.08"/>
+        <path d="M118 20 l-10 80" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+        <path d="M118 20 l-10 80" stroke="#fff" stroke-width="8" stroke-dasharray="6 6" stroke-linecap="round"/>
+        <path d="M60 80 L72 184 H128 L140 80 Z" fill="#b07d56"/>
+        <path d="M60 80 L72 184 H128 L140 80 Z" fill="none" stroke="#e7d6c4" stroke-width="3"/>
+        <path d="M62 100 L138 100" stroke="#8d5b39" stroke-width="3" opacity="0.5"/>
+        <path d="M64 120 L136 120" stroke="#8d5b39" stroke-width="3" opacity="0.35"/>
+        <g fill="#3a2418"><circle cx="85" cy="140" r="3"/><circle cx="110" cy="150" r="2.5"/><circle cx="95" cy="165" r="3"/><circle cx="118" cy="130" r="2"/><circle cx="80" cy="112" r="2"/></g>
+        <g fill="#fff" class="whip">
+          <ellipse cx="100" cy="80" rx="44" ry="10"/>
+          <circle cx="76" cy="70" r="14"/><circle cx="100" cy="64" r="18"/><circle cx="124" cy="70" r="14"/><circle cx="100" cy="46" r="11"/>
+        </g>
+        <g fill="#2b1a12">
+          <rect x="82" y="58" width="6" height="5" rx="1" transform="rotate(20 85 60)"/><rect x="104" y="52" width="7" height="5" rx="1" transform="rotate(-15 107 54)"/>
+          <rect x="118" y="66" width="5" height="4" rx="1"/><rect x="94" y="40" width="5" height="4" rx="1" transform="rotate(30 96 42)"/>
+          <rect x="70" y="70" width="5" height="4" rx="1"/><rect x="96" y="70" width="4" height="3" rx="1"/>
+        </g>
+        <circle cx="150" cy="150" r="16" fill="#2b1a12"/><circle cx="150" cy="150" r="11" fill="#f5f0e6"/><circle cx="150" cy="150" r="16" fill="none" stroke="#1a0f0a" stroke-width="2" stroke-dasharray="3 3"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h2>Cookies-for-Santa Frappé</h2>
+      <ul class="tags"><li class="cold">COLD</li><li>COFFEE</li><li>BLENDED</li></ul>
+      <p class="pitch">Icy blended coffee with chocolate and vanilla and whole cookies blended right in, topped with whipped cream and cookie crumble. It's the plate you leave out for Santa, in a cup.</p>
+      <details>
+        <summary>Recipe &amp; ingredients</summary>
+        <h3>Ingredients <small style="color:var(--muted);font-weight:400">(one 16 oz cup)</small></h3>
+        <ul class="ing">
+          <li><span class="amt">½ cup</span><span>Strong coffee, chilled: Starbucks Espresso Roast<small>Whole bean, ground or K-Cups, at Sam's Club, Costco or the grocery store. Brew it double-strength. Shortcut: Starbucks bottled cold brew.</small></span></li>
+          <li><span class="amt">½ cup</span><span>Whole milk</span></li>
+          <li><span class="amt">1½ cups</span><span>Ice</span></li>
+          <li><span class="amt">2 Tbsp</span><span>Hershey's Chocolate Syrup</span></li>
+          <li><span class="amt">1 Tbsp</span><span>Torani Vanilla Syrup</span></li>
+          <li><span class="amt">4</span><span>Oreo cookies: 3 to blend, 1 to crush on top<small>Holiday Oreos with red creme are a fun swap</small></span></li>
+          <li><span class="amt">Big swirl</span><span>Reddi-wip Original whipped cream</span></li>
+        </ul>
+        <h3>Make it</h3>
+        <ol class="steps">
+          <li>Brew the coffee ahead and chill it in the fridge.</li>
+          <li>Blend the coffee, milk, ice, both syrups, and 3 Oreos until smooth, about 30 seconds.</li>
+          <li>Pour, add whipped cream, and crush the last Oreo over the top.</li>
+        </ol>
+        <div class="tip"><b>Kid version:</b> skip the coffee and use a full cup of milk for a Cookies-for-Santa shake.<br/><b>Pro move:</b> freeze leftover coffee in an ice cube tray. Coffee cubes won't water the drink down.</div>
+      </details>
+    </div>
+  </article>
+
+  <!-- 3. Candy Cane Lane Mocha -->
+  <article class="drink" id="candy-cane-lane">
+    <div class="art">
+      <span class="num">3</span>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Striped white mug of peppermint mocha with whipped cream and a candy cane on the rim">
+        <defs>
+          <clipPath id="mug3"><rect x="48" y="92" width="96" height="88" rx="14"/></clipPath>
+        </defs>
+        <ellipse cx="100" cy="182" rx="62" ry="8" fill="#000" opacity="0.08"/>
+        <path d="M140 105 h10 a22 22 0 0 1 0 44 h-10" fill="none" stroke="#e4ddd3" stroke-width="10"/>
+        <rect x="48" y="92" width="96" height="88" rx="14" fill="#fff" stroke="#e4ddd3" stroke-width="2"/>
+        <g clip-path="url(#mug3)" stroke="#c0392b" stroke-width="9">
+          <path d="M30 190 L90 80"/><path d="M60 190 L120 80"/><path d="M90 190 L150 80"/><path d="M120 190 L180 80"/>
+        </g>
+        <g fill="#fff" class="whip">
+          <circle cx="62" cy="88" r="16"/><circle cx="86" cy="80" r="20"/><circle cx="112" cy="80" r="19"/><circle cx="132" cy="88" r="15"/>
+          <circle cx="98" cy="63" r="15"/>
+        </g>
+        <g fill="#c0392b"><circle cx="80" cy="72" r="2.5"/><circle cx="104" cy="60" r="2.5"/><circle cx="118" cy="78" r="2.5"/><circle cx="66" cy="84" r="2"/></g>
+        <g fill="#2e7d4f"><circle cx="92" cy="76" r="2"/><circle cx="126" cy="86" r="2"/><circle cx="96" cy="52" r="2"/></g>
+        <path d="M150 140 V72 a14 14 0 0 0 -28 0 v6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        <path d="M150 140 V72 a14 14 0 0 0 -28 0 v6" fill="none" stroke="#c0392b" stroke-width="9" stroke-dasharray="7 7" stroke-linecap="round"/>
+        <path d="M40 50 q6 -10 0 -20 M56 44 q6 -10 0 -20" fill="none" stroke="#b9c7d6" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h2>Candy Cane Lane Mocha</h2>
+      <ul class="tags"><li class="hot">HOT</li><li>COFFEE</li></ul>
+      <p class="pitch">Hot coffee stirred with chocolate and a hit of peppermint, finished with whipped cream, peppermint crunch, and a candy cane hooked on the mug.</p>
+      <details>
+        <summary>Recipe &amp; ingredients</summary>
+        <h3>Ingredients <small style="color:var(--muted);font-weight:400">(one 12 oz mug)</small></h3>
+        <ul class="ing">
+          <li><span class="amt">8 oz</span><span>Hot strong coffee: Starbucks Pike Place or Espresso Roast<small>Whole bean, ground or K-Cups, at Sam's Club, Costco or the grocery store</small></span></li>
+          <li><span class="amt">2 Tbsp</span><span>Ghirardelli Chocolate Sauce<small>or Hershey's Chocolate Syrup</small></span></li>
+          <li><span class="amt">½–1 Tbsp</span><span>Torani Peppermint Syrup<small>start with ½, it's strong</small></span></li>
+          <li><span class="amt">¼ cup</span><span>Half-and-half, warmed</span></li>
+          <li><span class="amt">Big swirl</span><span>Reddi-wip Original whipped cream</span></li>
+          <li><span class="amt">Sprinkle</span><span>Andes Peppermint Crunch baking chips<small>or a crushed candy cane</small></span></li>
+          <li><span class="amt">1</span><span>Mini candy cane, for the rim</span></li>
+        </ul>
+        <h3>Make it</h3>
+        <ol class="steps">
+          <li>Stir the chocolate sauce and peppermint syrup together in the empty mug.</li>
+          <li>Pour in the hot coffee and stir, then add the warm half-and-half.</li>
+          <li>Top with whipped cream and peppermint crunch, then hook the candy cane on the rim.</li>
+        </ol>
+      </details>
+    </div>
+  </article>
+
+  <!-- 4. Rudolph's Root Beer Float -->
+  <article class="drink" id="rudolph-float">
+    <div class="art">
+      <span class="num">4</span>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Root beer float with an ice cream scoop decorated as a reindeer with pretzel antlers and a cherry nose">
+        <ellipse cx="100" cy="188" rx="40" ry="6" fill="#000" opacity="0.08"/>
+        <path d="M128 30 l-12 70" stroke="#2e7d4f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M128 30 l-12 70" stroke="#fff" stroke-width="7" stroke-dasharray="6 6" stroke-linecap="round"/>
+        <path d="M62 96 L72 186 H128 L138 96 Z" fill="#4a2511"/>
+        <path d="M62 96 L72 186 H128 L138 96 Z" fill="none" stroke="#dfe9f2" stroke-width="3"/>
+        <g fill="#7a4524" opacity="0.6"><circle cx="85" cy="150" r="3"/><circle cx="110" cy="165" r="2.5"/><circle cx="100" cy="130" r="2"/><circle cx="118" cy="140" r="2"/></g>
+        <path d="M60 100 q10 -12 20 -2 q10 -10 20 0 q10 -10 20 0 q10 -10 20 2 v6 H60 Z" fill="#f2e2c4"/>
+        <g fill="none" stroke="#a8692e" stroke-width="5" stroke-linecap="round">
+          <path d="M80 62 q-14 -10 -18 -28 M70 46 q-10 0 -14 -8 M72 52 q4 -12 0 -20"/>
+          <path d="M120 62 q14 -10 18 -28 M130 46 q10 0 14 -8 M128 52 q-4 -12 0 -20"/>
+        </g>
+        <circle cx="100" cy="80" r="28" fill="#fffaf0"/>
+        <circle cx="88" cy="75" r="5" fill="#fff" stroke="#333" stroke-width="1.5"/><circle cx="89" cy="76" r="2.5" fill="#222"/>
+        <circle cx="112" cy="75" r="5" fill="#fff" stroke="#333" stroke-width="1.5"/><circle cx="113" cy="76" r="2.5" fill="#222"/>
+        <circle cx="100" cy="90" r="8" fill="#d81f2a"/><circle cx="97" cy="87" r="2.5" fill="#fff" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h2>Rudolph's Root Beer Float</h2>
+      <ul class="tags"><li class="cold">COLD</li><li class="kids">KIDS' FAVORITE</li><li>NO COFFEE</li></ul>
+      <p class="pitch">Ice-cold root beer and vanilla ice cream, with a reindeer face on top: a cherry nose, pretzel antlers, and candy eyes.</p>
+      <details>
+        <summary>Recipe &amp; ingredients</summary>
+        <h3>Ingredients <small style="color:var(--muted);font-weight:400">(one tall glass)</small></h3>
+        <ul class="ing">
+          <li><span class="amt">1 can</span><span>A&amp;W Root Beer, well chilled<small>or IBC, Mug or Barq's</small></span></li>
+          <li><span class="amt">2 scoops</span><span>Vanilla ice cream<small>Blue Bell Homemade Vanilla or Tillamook Vanilla Bean</small></span></li>
+          <li><span class="amt">1</span><span>Maraschino cherry (the nose)</span></li>
+          <li><span class="amt">2</span><span>Mini pretzel twists (the antlers)</span></li>
+          <li><span class="amt">2</span><span>Wilton Candy Eyeballs<small>or 2 chocolate chips</small></span></li>
+        </ul>
+        <h3>Make it</h3>
+        <ol class="steps">
+          <li>Put the glass in the freezer for 10 minutes so the float foams less.</li>
+          <li>Add 2 scoops of ice cream, then pour the root beer slowly down the side.</li>
+          <li>Add the face to the top scoop: cherry nose, pretzel antlers, and candy eyes. Serve with a spoon and a straw.</li>
+        </ol>
+      </details>
+    </div>
+  </article>
+
+  <!-- 5. Fireside Spiked Cocoa -->
+  <article class="drink" id="fireside-cocoa">
+    <div class="art">
+      <span class="num">5</span>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Dark green mug of spiked cocoa with toasted marshmallows and a cinnamon stick">
+        <ellipse cx="100" cy="182" rx="62" ry="8" fill="#000" opacity="0.08"/>
+        <path d="M140 105 h10 a22 22 0 0 1 0 44 h-10" fill="none" stroke="#174a2e" stroke-width="10"/>
+        <rect x="48" y="92" width="96" height="88" rx="14" fill="#1f5c3a"/>
+        <path d="M60 128 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10" fill="none" stroke="#d9a441" stroke-width="3"/>
+        <ellipse cx="96" cy="94" rx="48" ry="8" fill="#5a3320"/>
+        <rect x="118" y="38" width="10" height="66" rx="4" fill="#9a5a2c" transform="rotate(18 123 70)"/>
+        <rect x="118" y="38" width="10" height="66" rx="4" fill="none" stroke="#7a431c" stroke-width="2" transform="rotate(18 123 70)"/>
+        <g stroke="#e7cfa5" stroke-width="1.5">
+          <rect x="60" y="80" width="18" height="16" rx="5" fill="#fffaf0" transform="rotate(-12 69 88)"/>
+          <rect x="78" y="76" width="18" height="16" rx="5" fill="#f3d9a8" transform="rotate(8 87 84)"/>
+          <rect x="96" y="80" width="18" height="16" rx="5" fill="#fffaf0" transform="rotate(-6 105 88)"/>
+          <rect x="70" y="66" width="18" height="16" rx="5" fill="#e9b86e" transform="rotate(14 79 74)"/>
+          <rect x="89" y="63" width="18" height="16" rx="5" fill="#fffaf0" transform="rotate(-10 98 71)"/>
+        </g>
+        <path d="M60 52 q8 -12 0 -24 M84 44 q8 -12 0 -24" fill="none" stroke="#b9c7d6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M156 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#d9a441"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h2>Fireside Spiked Cocoa</h2>
+      <ul class="tags"><li class="hot">HOT</li><li class="adult">21+ ONLY</li></ul>
+      <p class="pitch">Thick hot chocolate with a grown-up spike of your choice, piled with toasted marshmallows and stirred with a cinnamon stick. Best enjoyed in the chair closest to the fire.</p>
+      <details>
+        <summary>Recipe &amp; ingredients</summary>
+        <h3>Ingredients <small style="color:var(--muted);font-weight:400">(one 12 oz mug)</small></h3>
+        <ul class="ing">
+          <li><span class="amt">1 cup</span><span>Whole milk</span></li>
+          <li><span class="amt">2 heaping Tbsp</span><span>Ghirardelli Double Chocolate Hot Cocoa Mix</span></li>
+          <li><span class="amt">1–1½ oz</span><span>The spike: pick one from the list below</span></li>
+          <li><span class="amt">Handful</span><span>Jet-Puffed mini marshmallows</span></li>
+          <li><span class="amt">1</span><span>Cinnamon stick, for stirring</span></li>
+        </ul>
+        <h3>Pick your spike</h3>
+        <ul class="spikes">
+          <li><b>Baileys Original Irish Cream: 1½ oz.</b> Creamy and smooth. It's the easiest crowd-pleaser.</li>
+          <li><b>Captain Morgan Original Spiced Rum: 1 oz.</b> Warm vanilla and spice. Add a pinch of cinnamon.</li>
+          <li><b>DeKuyper Peppermint Schnapps: 1 oz.</b> Tastes like a candy cane after dark. Go light with Rumple Minze, which is much stronger.</li>
+          <li><b>Fireball Cinnamon Whisky: 1 oz.</b> Cinnamon heat, true to the "fireside" name.</li>
+          <li><b>Zero-proof swap: ¼ tsp McCormick Rum Extract.</b> Rum flavor for the designated driver. The extract has only a trace of alcohol.</li>
+        </ul>
+        <h3>Make it</h3>
+        <ol class="steps">
+          <li>Heat the milk until it steams, then whisk in the cocoa mix.</li>
+          <li>Take it off the heat and stir in the spike. Boiling it turns the flavor harsh.</li>
+          <li>Pile on the marshmallows. For real "fireside" flavor, toast them with a kitchen torch, or under the broiler for 30 seconds in an oven-safe mug.</li>
+          <li>Add the cinnamon stick and serve.</li>
+        </ol>
+        <div class="tip"><b>House rule:</b> 21+ only, one spiked mug per guest, and nobody drives home on it.</div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Shopping list -->
+  <section class="shop" id="shopping-list">
+    <h2>🛒 The Shopping List</h2>
+    <p>Everything for all five drinks, grouped by aisle. Almost all of it is at Sam's Club, Costco, Walmart, or any grocery store. Tap items to check them off.</p>
+
+    <h3>Coffee &amp; Cocoa</h3>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Starbucks Espresso Roast or Pike Place <small>(whole bean, ground or K-Cups)</small></span></label></li>
+      <li><label><input type="checkbox"><span>Ghirardelli Double Chocolate Hot Cocoa Mix</span></label></li>
+    </ul>
+
+    <h3>Syrups &amp; Sauces</h3>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Torani Salted Caramel Syrup</span></label></li>
+      <li><label><input type="checkbox"><span>Torani Vanilla Syrup</span></label></li>
+      <li><label><input type="checkbox"><span>Torani Peppermint Syrup</span></label></li>
+      <li><label><input type="checkbox"><span>Hershey's Chocolate Syrup</span></label></li>
+      <li><label><input type="checkbox"><span>Smucker's Caramel Topping</span></label></li>
+    </ul>
+
+    <h3>Dairy</h3>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Whole milk <small>(1 gallon makes about 12 drinks)</small></span></label></li>
+      <li><label><input type="checkbox"><span>Half-and-half</span></label></li>
+      <li><label><input type="checkbox"><span>Reddi-wip Original <small>(get 2 cans for a party)</small></span></label></li>
+    </ul>
+
+    <h3>Freezer &amp; Soda</h3>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Vanilla ice cream <small>(Blue Bell or Tillamook)</small></span></label></li>
+      <li><label><input type="checkbox"><span>A&amp;W Root Beer</span></label></li>
+    </ul>
+
+    <h3>Toppings &amp; Candy</h3>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Oreo cookies <small>(Holiday red-creme if you can find them)</small></span></label></li>
+      <li><label><input type="checkbox"><span>Red &amp; green holiday sprinkles</span></label></li>
+      <li><label><input type="checkbox"><span>Andes Peppermint Crunch baking chips</span></label></li>
+      <li><label><input type="checkbox"><span>Mini candy canes</span></label></li>
+      <li><label><input type="checkbox"><span>Jet-Puffed mini marshmallows</span></label></li>
+      <li><label><input type="checkbox"><span>Maraschino cherries</span></label></li>
+      <li><label><input type="checkbox"><span>Mini pretzel twists</span></label></li>
+      <li><label><input type="checkbox"><span>Wilton Candy Eyeballs</span></label></li>
+      <li><label><input type="checkbox"><span>Cinnamon sticks</span></label></li>
+    </ul>
+
+    <h3>Adults Only (pick one or two)</h3>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Baileys Original Irish Cream</span></label></li>
+      <li><label><input type="checkbox"><span>Captain Morgan Original Spiced Rum</span></label></li>
+      <li><label><input type="checkbox"><span>DeKuyper Peppermint Schnapps</span></label></li>
+      <li><label><input type="checkbox"><span>Fireball Cinnamon Whisky</span></label></li>
+      <li><label><input type="checkbox"><span>McCormick Rum Extract <small>(zero-proof option)</small></span></label></li>
+    </ul>
+  </section>
+
+  <footer>
+    Snowed-In Sips · Holiday Menu No. 1<br/>
+    Original house recipes. Brand names are listed only so you know what to buy.<br/>
+    A <a href="/">Crabtree Labz</a> kitchen experiment.
+  </footer>
+
+</div>
+</body>
+</html>
