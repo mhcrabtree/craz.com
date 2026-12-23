@@ -38,8 +38,8 @@
     /* Header */
     header { text-align: center; color: var(--cream); padding: 1.5rem 0 1rem; }
     .eyebrow { letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.75rem; color: var(--gold); margin: 0; }
-    header h1 { font-size: 2.6rem; margin: 0.25rem 0 0.4rem; line-height: 1.05; }
-    header h1 .flake { color: #bfe3ff; }
+    header h1 { font-size: clamp(1.5rem, 8vw, 2.6rem); margin: 0.25rem 0 0.4rem; line-height: 1.05; white-space: nowrap; }
+    header h1 .flake { color: #bfe3ff; font-size: 0.75em; vertical-align: 0.1em; }
     .story { font-size: 1.05rem; line-height: 1.55; color: #e8dccb; margin: 0.75rem auto 0; max-width: 32rem; }
     .how { display: inline-block; margin-top: 1rem; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.35);
       border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; color: var(--cream); }
@@ -114,7 +114,7 @@
       Here's the answer: five easy drinks, one for everybody in the room. They're all made
       from stuff you can grab at the grocery store, no barista skills needed.
     </p>
-    <div class="how">☕ Pick one and tell the person holding the whipped cream.</div>
+    <div class="how">☕ Pick one, then tell the barista.</div>
   </header>
 
   <nav class="jump" aria-label="Drinks">
